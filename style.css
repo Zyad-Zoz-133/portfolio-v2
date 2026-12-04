@@ -49,6 +49,16 @@ section {
 
 /* ----------- Nav bar ---------------- */
 
+header {
+      transition: transform 0.3s ease-in-out;
+      top: 0;
+      z-index: 10001;
+}
+
+header.hide-navbar {
+      transform: translateY(-100%);
+}
+
 nav {
       color: var(--text);
       margin-bottom: 10px;
@@ -366,11 +376,11 @@ details[open] .container {
       transition: all 0.3s ease-in-out;
 }
 
-.one-proj.hide{
+.one-proj.hide {
       display: none;
 }
 
-.one-proj.show{
+.one-proj.show {
       display: flex;
 }
 
@@ -568,6 +578,7 @@ footer p {
 .prog {
       position: fixed;
       left: 0px;
+      top: 0;
       background: linear-gradient(to top,
                   var(--titles),
                   var(--border));

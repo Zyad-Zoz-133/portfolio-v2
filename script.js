@@ -61,9 +61,7 @@ const texts = [
   "Responsive Web Designer",
 ];
 
-type (texts[0],0);
-
-
+type(texts[0], 0);
 
 function type(text, i) {
   if (i > text.length) {
@@ -88,8 +86,8 @@ function erase(text, i) {
 
     if (i === 0) {
       setTimeout(() => {
-         let randomIndex = Math.floor(Math.random() * texts.length);
-         type(texts[randomIndex], 0);
+        let randomIndex = Math.floor(Math.random() * texts.length);
+        type(texts[randomIndex], 0);
       }, 1000);
 
       return;
@@ -103,26 +101,26 @@ function erase(text, i) {
 
 const menuBtn = document.querySelector(".menu-btn");
 const NavLinks = document.querySelector(".nav-div");
-const overlay =document.querySelector(".overlay");
+const overlay = document.querySelector(".overlay");
 
-menuBtn.addEventListener("click",()=>{
+menuBtn.addEventListener("click", () => {
   NavLinks.classList.toggle("show");
   overlay.classList.toggle("show");
 });
 
-const links =document.querySelectorAll (".nav-div a");
+const links = document.querySelectorAll(".nav-div a");
 
-links.forEach(link =>{
-     link.addEventListener("click",()=>{
-     NavLinks.classList.remove("show");
-     overlay.classList.remove("show");
+links.forEach((link) => {
+  link.addEventListener("click", () => {
+    NavLinks.classList.remove("show");
+    overlay.classList.remove("show");
   });
 });
 
-overlay.addEventListener("click",()=>{
+overlay.addEventListener("click", () => {
   NavLinks.classList.remove("show");
   overlay.classList.remove("show");
-})
+});
 
 // ================ project filter ============== //
 
@@ -132,44 +130,72 @@ const cppBtn = document.querySelector("#cpp");
 
 const projects = document.querySelectorAll(".one-proj");
 
+allBtn.addEventListener("click", () => {
+  projects.forEach((project) => {
+    project.classList.add("show");
+  });
+  allBtn.classList.add("active");
+  frontBtn.classList.remove("active");
+  cppBtn.classList.remove("active");
+});
 
-allBtn.addEventListener("click",()=>{
-    projects.forEach( project =>{
+frontBtn.addEventListener("click", () => {
+  projects.forEach((project) => {
+    if (project.dataset.category === "frontEnd") {
+      project.classList.remove("hide");
       project.classList.add("show");
-    });
-    allBtn.classList.add("active");
-    frontBtn.classList.remove("active");
-    cppBtn.classList.remove("active");
+    } else {
+      project.classList.remove("show");
+      project.classList.add("hide");
+    }
+  });
+  frontBtn.classList.add("active");
+  allBtn.classList.remove("active");
+  cppBtn.classList.remove("active");
 });
 
-
-frontBtn.addEventListener("click",()=>{
-    projects.forEach( project =>{
-        if (project.dataset.category === "frontEnd") {
-          project.classList.remove("hide");
-          project.classList.add("show");
-        } else {
-          project.classList.remove("show");
-          project.classList.add("hide");
-        }
-    });
-    frontBtn.classList.add("active");
-    allBtn.classList.remove("active");
-    cppBtn.classList.remove("active");
+cppBtn.addEventListener("click", () => {
+  projects.forEach((project) => {
+    if (project.dataset.category === "cpp") {
+      project.classList.remove("hide");
+      project.classList.add("show");
+    } else {
+      project.classList.remove("show");
+      project.classList.add("hide");
+    }
+  });
+  cppBtn.classList.add("active");
+  allBtn.classList.remove("active");
+  frontBtn.classList.remove("active");
 });
 
+// =============================== //
 
-cppBtn.addEventListener("click",()=>{
-    projects.forEach( project =>{
-        if (project.dataset.category === "cpp") {
-          project.classList.remove("hide");
-          project.classList.add("show");
-        } else {
-          project.classList.remove("show");
-          project.classList.add("hide");
-        }
-    });
-    cppBtn.classList.add("active");
-    allBtn.classList.remove("active");
-    frontBtn.classList.remove("active");
+const header = document.querySelector("header");
+
+let lastScrollY = window.scrollY;
+let ticking = false;
+
+window.addEventListener("scroll", () => {
+  if (ticking) return;
+
+  ticking = true;
+
+  requestAnimationFrame(() => {
+    const currentScrollY = window.scrollY;
+    const difference = currentScrollY - lastScrollY;
+
+    if (currentScrollY < 100) {
+      header.classList.remove("hide-navbar");
+      lastScrollY = currentScrollY;
+    } else if (difference > 8) {
+      header.classList.add("hide-navbar");
+      lastScrollY = currentScrollY;
+    } else if (difference < -8) {
+      header.classList.remove("hide-navbar");
+      lastScrollY = currentScrollY;
+    }
+
+    ticking = false;
+  });
 });
