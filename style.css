@@ -186,45 +186,44 @@ h2 {
       text-transform: capitalize;
 }
 
-.right-side {
-      width: 350px;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-}
-
-
-.about-me img {
-      width: 280px;
-      height: 220px;
-      object-fit: cover;
-      border-radius: 10px;
-}
-
-
-.special {
-      width: 100%;
-      text-align: center;
-      color: var(--text);
-      font-size: 1.2rem;
-      font-weight: bold;
-}
-
 .title,
 .name {
       color: var(--titles);
 }
 
-.about-me ul {
-      list-style: none;
-      line-height: 1.5;
-      padding-left: 15px;
+/* Main Layout */
+.flex {
+      display: flex;
+      align-items: stretch;
+      gap: 10%;
 }
 
-.about-me ul li {
-      letter-spacing: 1.5;
+/* Left Side */
+.left-side {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin: 0;
+}
+
+.about-me-p {
+      margin: 0;
+      line-height: 1.5;
+}
+
+/* Languages */
+.languages h3 {
+      margin: 5px 0 12px;
+}
+
+.lang {
+      margin: 0;
+      display: flex;
+       padding: 0;
+      flex-direction: column;
+      gap: 12px;
 }
 
 .lang li {
@@ -236,22 +235,33 @@ h2 {
 .lang li svg {
       width: 24px;
       height: 24px;
+      flex-shrink: 0;
 }
 
-.flex {
+/* Right Side */
+.right-side {
+      width: 350px;
+      flex-shrink: 0;
       display: flex;
-      gap: 10%;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
 }
 
-.left-side {
-      margin: -15px;
-      margin-bottom: -10px;
+.about-me img {
+      width: 280px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
 }
 
-.lang {
-      margin-left: -15px;
+.special {
+      width: 100%;
+      text-align: center;
+      color: var(--text);
+      font-size: 1.2rem;
+      font-weight: bold;
 }
-
 /* My skills section */
 
 .skills-section {
@@ -446,7 +456,8 @@ details[open] .container {
 }
 
 .view-demo:hover {
-      scale: 1.1;
+      scale: 1;
+      
 }
 
 /* Contact me */
