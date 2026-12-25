@@ -59,9 +59,10 @@ const texts = [
   "Front-End Developer",
   "Web Developer",
   "Responsive Web Designer",
+  "Software Engneer",
 ];
 
-type(texts[0], 0);
+type(texts[3], 0);
 
 function type(text, i) {
   if (i > text.length) {
@@ -103,24 +104,31 @@ const menuBtn = document.querySelector(".menu-btn");
 const NavLinks = document.querySelector(".nav-div");
 const overlay = document.querySelector(".overlay");
 
+function closeMenu() {
+  NavLinks.classList.remove("show");
+  overlay.classList.remove("show");
+  document.body.classList.remove("menu-open");
+}
+
 menuBtn.addEventListener("click", () => {
   NavLinks.classList.toggle("show");
   overlay.classList.toggle("show");
+  document.body.classList.toggle("menu-open");
 });
 
 const links = document.querySelectorAll(".nav-div a");
 
 links.forEach((link) => {
-  link.addEventListener("click", () => {
-    NavLinks.classList.remove("show");
-    overlay.classList.remove("show");
-  });
+  link.addEventListener("click", closeMenu);
 });
 
-overlay.addEventListener("click", () => {
-  NavLinks.classList.remove("show");
-  overlay.classList.remove("show");
+window.addEventListener("scroll", () => {
+  if (NavLinks.classList.contains("show")) {
+    closeMenu();
+  }
 });
+
+overlay.addEventListener("click", closeMenu);
 
 // ================ project filter ============== //
 

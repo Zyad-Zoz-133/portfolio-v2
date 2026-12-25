@@ -6,8 +6,16 @@
       --text: #FFFFFF;
 }
 
+
+
 * {
       box-sizing: border-box;
+}
+
+html,
+body {
+      margin: 0;
+      width: 100%;
 }
 
 html {
@@ -30,8 +38,6 @@ hr {
       margin: 10px 0;
       width: 100%;
       opacity: 0.5;
-      width: calc(100% + 50px);
-      margin-left: -25px;
 }
 
 body {
@@ -44,6 +50,10 @@ body {
 
 section {
       scroll-margin-top: 80px;
+}
+
+button:active{
+      scale: 0.95;
 }
 
 
@@ -221,7 +231,7 @@ h2 {
 .lang {
       margin: 0;
       display: flex;
-       padding: 0;
+      padding: 0;
       flex-direction: column;
       gap: 12px;
 }
@@ -262,6 +272,7 @@ h2 {
       font-size: 1.2rem;
       font-weight: bold;
 }
+
 /* My skills section */
 
 .skills-section {
@@ -277,7 +288,7 @@ details summary {
 
 details summary:hover {
       color: var(--titles);
-      letter-spacing: 1.2px;
+      transform: translateY(1.1px);
 }
 
 .container {
@@ -286,7 +297,7 @@ details summary:hover {
       padding: 15px;
       padding-left: 30px;
       margin: 15px;
-      gap: 20px;
+      gap: 10px;
 }
 
 .skill-card {
@@ -294,7 +305,7 @@ details summary:hover {
       border-radius: 10px;
       padding: 20px;
       flex: 1 1 110px;
-      width: 110px;
+      width: fit-content;
       min-width: 110px;
       max-width: 110px;
       box-sizing: border-box;
@@ -317,7 +328,7 @@ details summary:hover {
 
 .skill-card:hover {
       background-color: #00222b;
-      transform: scale(1.1)
+      transform: scale(1.01)
 }
 
 .skill-card::before {
@@ -361,29 +372,38 @@ details[open] .container {
 }
 
 .proj-container {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
+      columns: 3;
+      column-gap: 20px;
 }
 
 .one-proj {
       display: flex;
       flex-direction: column;
-      flex: 1 1 calc((100% - 40px) / 3);
-      width: calc((100% - 40px) / 3);
-      max-width: calc((100% - 40px) / 3);
+      width: auto;
+      max-width: none;
       min-width: 0;
-      flex-wrap: nowrap;
+      break-inside: avoid;
+      margin: 0 0 20px;
       background-color: var(--main-bg);
-      height: fit-content;
       padding: 10px;
-      margin: 0;
       border: 2px solid var(--border);
       border-radius: 10px;
       box-shadow: 2px 8px 24px rgba(0, 180, 216, 0.3);
       position: relative;
       overflow: hidden;
       transition: all 0.3s ease-in-out;
+}
+
+@media (max-width: 768px) {
+      .proj-container {
+            columns: 2;
+      }
+}
+
+@media (max-width: 480px) {
+      .proj-container {
+            columns: 1;
+      }
 }
 
 .one-proj.hide {
@@ -411,7 +431,7 @@ details[open] .container {
 }
 
 .one-proj:hover {
-      scale: 1.05;
+      scale: 1.01;
       background-color: var(--card-bg);
 }
 
@@ -457,7 +477,7 @@ details[open] .container {
 
 .view-demo:hover {
       scale: 1;
-      
+
 }
 
 /* Contact me */
